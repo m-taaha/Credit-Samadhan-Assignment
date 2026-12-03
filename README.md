@@ -2,7 +2,7 @@
 
 A responsive, interactive loan EMI calculator that estimates monthly repayments and shows how the total payment is split between principal and interest. Developed for the **Credit Samadhaan Stage 2 Frontend Developer assessment**.
 
-**[Open the live demo](https://credit-samadhaan-assignment.vercel.app/)**
+**[Open the live demo](https://credit-samadhan-assignment.vercel.app/)**
 
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
