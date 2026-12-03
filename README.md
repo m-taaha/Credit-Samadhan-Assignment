@@ -1,75 +1,73 @@
-# React + TypeScript + Vite
+# Credit Samadhaan Loan EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive loan calculator that estimates a borrower's monthly EMI, total interest, and total repayment from the loan amount, annual interest rate, and tenure.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Enter a loan amount in Indian rupees, annual interest rate, and tenure in years.
+- Calculate the monthly EMI using the reducing-balance method.
+- View the total interest and total payment alongside the EMI.
+- Validate values, including that the tenure converts to a whole number of months.
+- Reset all inputs and results.
+- Display amounts in Indian currency format.
 
-## React Compiler
+## Technology
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- TypeScript
+- Tailwind CSS v4
 
-## Expanding the ESLint configuration
+## EMI formula
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+The calculator uses the standard reducing-balance formula:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+`P` is the principal (loan amount), `r` is the monthly interest rate as a decimal, and `n` is the number of monthly payments. The annual percentage rate is divided by 12 and by 100 to get `r`; tenure in years is multiplied by 12 to get `n`. For a zero-interest loan, the principal is divided evenly across the monthly payments.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Setup
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Install [Node.js](https://nodejs.org/) and npm, then clone this repository and change into its directory. Install the project dependencies:
 
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build the production application:
+
+```bash
+npm run build
+```
+
+## Example
+
+For a loan of **₹5,00,000**, at **10% annual interest**, over **5 years**:
+
+- Monthly EMI: **₹10,623.52**
+- Total interest: **₹1,37,411.34**
+- Total payment: **₹6,37,411.34**
+- Number of monthly payments: **60**
+
+Figures are calculated at full precision and rounded for display.
+
+## Project structure
+
+```text
+src/
+├── components/
+│   └── EmiCalculator.tsx   # Calculator form, validation, and results
+├── utils/
+│   └── emiCalculator.ts    # EMI calculation and input checks
+├── App.tsx                 # Application component
+├── index.css               # Tailwind CSS entry point
+└── main.tsx                # React application entry point
 ```
